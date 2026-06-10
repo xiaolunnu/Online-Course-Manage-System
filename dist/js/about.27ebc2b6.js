@@ -1,0 +1,2 @@
+"use strict";(self["webpackChunkvue_managesystem"]=self["webpackChunkvue_managesystem"]||[]).push([[594],{603:function(e,n,u){u.r(n),u.d(n,{default:function(){return o}});var a=u(6768);const s={class:"about"};function t(e,n){return(0,a.uX)(),(0,a.CE)("div",s,[...n[0]||(n[0]=[(0,a.Lk)("h1",null,"This is an about page",-1)])])}var r=u(1241);const c={},i=(0,r.A)(c,[["render",t]]);var o=i}}]);
+//# sourceMappingURL=about.27ebc2b6.js.map
