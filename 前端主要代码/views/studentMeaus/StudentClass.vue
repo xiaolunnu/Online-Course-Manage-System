@@ -139,7 +139,7 @@
 <script setup>
 import { ref, h ,onMounted} from 'vue'
 import {useRouter} from 'vue-router'
-import axios from 'axios'
+import api from '@/utils/api'
 import {
   CubeOutline,
   MenuOutline,
@@ -195,7 +195,7 @@ const userOptions = [
 const statsData = ref([])
 
 const fetchData=async ()=>{
-  const result= await axios.get("http://localhost:8080/studentClass",{params:{userId:userInfo.value.userId}})
+  const result= await api.get("http://localhost:8080/studentClass",{params:{userId:userInfo.value.userId}})
   const apiData = result.data.data || result.data
     
     // 将 API 返回的多个数据转换为实体数组
@@ -245,7 +245,7 @@ const inputContent = ref('')
 
 const searchData=async ()=>{
   const content = inputContent.value?.trim()
-  const result= await axios.get("http://localhost:8080/searchClass",{params:{classId:content}})
+  const result= await api.get("http://localhost:8080/searchClass",{params:{classId:content}})
   const apiData = result.data.data || result.data
     
     // 将 API 返回的多个数据转换为实体数组

@@ -212,7 +212,7 @@
 <script setup>
 import { ref, h, onMounted, computed, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import api from '@/utils/api'
 import {
   CubeOutline,
   MenuOutline,
@@ -297,7 +297,7 @@ const filterClassListByTeacher = () => {
 // 获取教学班数据
 const fetchData = async () => {
   try {
-    const result = await axios.get("http://localhost:8080/class")
+    const result = await api.get("http://localhost:8080/class")
     const apiData = result.data.data 
     
     allStatsData.value = apiData.map(item => ({
@@ -325,7 +325,7 @@ const fetchData = async () => {
 const allStatsData2 = ref([])
 const fetchData2 = async () => {
   try {
-    const result = await axios.get("http://localhost:8080/recommendCourse")
+    const result = await api.get("http://localhost:8080/recommendCourse")
     const apiData = result.data.data || []
     
     allStatsData2.value = apiData.map(item => ({
@@ -461,7 +461,7 @@ const handleDeleteClass = (classId) => {
     negativeText: '取消',
     onPositiveClick: async () => {
       try {
-        const response = await axios.get(`http://localhost:8080/deleteClass`,{params:{classId:classId}})
+        const response = await api.get(`http://localhost:8080/deleteClass`,{params:{classId:classId}})
         if (response.data.code === 200) {
           message.success('删除成功')
           await loadAllData()
@@ -570,7 +570,7 @@ const handleSubmit = async () => {
       status: formData.value.status
     }
     
-    const response = await axios.post('http://localhost:8080/createClass', submitData)
+    const response = await api.post('http://localhost:8080/createClass', submitData)
     
     if (response.data && response.data.code === 200) {
       message.success('教学班创建成功！')

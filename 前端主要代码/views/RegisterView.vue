@@ -193,7 +193,7 @@ import {
   MailOutline,
   BusinessOutline
 } from '@vicons/ionicons5'
-import axios from 'axios'
+import api from '@/utils/api'
 
 const router = useRouter()
 const message = useMessage()
@@ -266,7 +266,7 @@ const rules = {
 // 获取院系列表
 const fetchDeptList = async () => {
   try {
-    const response = await axios.get('http://localhost:8080/department')
+    const response = await api.get('http://localhost:8080/department')
     if (response.data && response.data.code === 200) {
       const deptData = response.data.data || []
       deptOptions.value = deptData.map(item => ({
@@ -308,7 +308,7 @@ const handleRegister = async () => {
     
     loading.value = true
     
-    const response = await axios.post('http://localhost:8080/register', {
+    const response = await api.post('http://localhost:8080/register', {
       username: formData.username,
       password: formData.password,
       realName: formData.realName,

@@ -130,7 +130,7 @@
 <script setup>
 import { ref, h ,onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import api from '@/utils/api'
 import {
   CubeOutline,
   MenuOutline,
@@ -203,7 +203,7 @@ const tableColumns = [
 const tableData = ref([])
 
 const fetchData=async ()=>{
-  const result= await axios.get("http://localhost:8080/recommendCourse")
+  const result= await api.get("http://localhost:8080/recommendCourse")
   tableData.value=result.data.data || result.data
 }
 
@@ -248,7 +248,7 @@ const inputContent = ref('')
 
 const searchData=async ()=>{
   const content = inputContent.value?.trim()
-  const result= await axios.get("http://localhost:8080/searchCourse",{params:{courseName:content}})
+  const result= await api.get("http://localhost:8080/searchCourse",{params:{courseName:content}})
   tableData.value=result.data.data || result.data
 }
 

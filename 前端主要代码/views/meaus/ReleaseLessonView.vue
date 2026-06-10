@@ -332,7 +332,7 @@
 
 <script setup>
 import { ref, h, onMounted, reactive, nextTick } from 'vue'
-import axios from 'axios'
+import api from '@/utils/api'
 import { useMessage, useDialog } from 'naive-ui'
 import { useRouter } from 'vue-router'
 import {
@@ -487,7 +487,7 @@ const handleSubmit = async () => {
     
     console.log('提交数据:', submitData)
     
-    const response = await axios.post('http://localhost:8080/releaseLessonInsert', submitData)
+    const response = await api.post('http://localhost:8080/releaseLessonInsert', submitData)
     
     if (response.data.code === 200) {
       message.success('添加成功')
@@ -629,7 +629,7 @@ const handleEditSubmit = async () => {
     
     console.log('修改提交数据:', submitData)
     
-    const response = await axios.post(`http://localhost:8080/editcourse`, submitData)
+    const response = await api.post(`http://localhost:8080/editcourse`, submitData)
     
     if (response.data.code === 200) {
       message.success('修改成功')
@@ -671,7 +671,7 @@ const handleDeleteCourse = (courseId) => {
           })
         }
         
-        const response = await axios.post(`http://localhost:8080/deleteCourse`, {
+        const response = await api.post(`http://localhost:8080/deleteCourse`, {
           courseId: courseId, 
           deletedChapterIds: deleteCourse.value
         })
@@ -752,7 +752,7 @@ const userOptions = [
 const fetchData = async () => {
   loading.value = true
   try {
-    const result = await axios.get("http://localhost:8080/releaseLesson")
+    const result = await api.get("http://localhost:8080/releaseLesson")
     const apiData = result.data.data || []
     
     allStatsData.value = apiData.map(item => ({

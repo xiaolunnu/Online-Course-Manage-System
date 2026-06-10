@@ -234,7 +234,7 @@
 <script setup>
 import { ref, h, onMounted, reactive, computed, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import api from '@/utils/api'
 import { useMessage, useDialog } from 'naive-ui'
 import {
   CubeOutline,
@@ -383,7 +383,7 @@ const userOptions = [
 // 获取教学班数据
 const fetchClassData = async () => {
   try {
-    const result = await axios.get("http://localhost:8080/class")
+    const result = await api.get("http://localhost:8080/class")
     const apiData = result.data.data || []
     
     classList.value = apiData.map(item => ({
@@ -425,7 +425,7 @@ const filterClassListByTeacher = () => {
 // 获取作业列表
 const fetchHomeworkList = async () => {
   try {
-    const result = await axios.get("http://localhost:8080/homework")
+    const result = await api.get("http://localhost:8080/homework")
     if (result.data && result.data.code === 200) {
       homeworkList.value = result.data.data || []
       console.log('作业列表:', homeworkList.value)
@@ -542,9 +542,9 @@ const submitHomework = async () => {
     let response
     if (isEditHomework.value) {
       submitData.homeworkId = currentHomeworkId.value
-      response = await axios.post('http://localhost:8080/homeworkUpdate', submitData)
+      response = await api.post('http://localhost:8080/homeworkUpdate', submitData)
     } else {
-      response = await axios.post('http://localhost:8080/homeworkCreate', submitData)
+      response = await api.post('http://localhost:8080/homeworkCreate', submitData)
     }
     
     if (response.data && response.data.code === 200) {
@@ -575,7 +575,7 @@ const deleteHomework = (homeworkId) => {
     negativeText: '取消',
     onPositiveClick: async () => {
       try {
-        const response = await axios.get(`http://localhost:8080/homeworkDelete`,{params:{homeworkId:homeworkId}})
+        const response = await api.get(`http://localhost:8080/homeworkDelete`,{params:{homeworkId:homeworkId}})
         if (response.data && response.data.code === 200) {
           message.success('删除成功')
           await fetchHomeworkList()

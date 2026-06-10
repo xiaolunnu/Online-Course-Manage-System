@@ -77,7 +77,7 @@ import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { SchoolOutline, PersonOutline, LockClosedOutline } from '@vicons/ionicons5'
-import axios from 'axios'
+import api from '@/utils/api'
 
 const router = useRouter()
 const message = useMessage()
@@ -107,7 +107,7 @@ const handleLogin = async () => {
     
     loading.value = true
     
-    const response = await axios.post('http://localhost:8080/login', {
+    const response = await api.post('http://localhost:8080/login', {
       username: formData.username,
       password: formData.password
     })

@@ -190,7 +190,7 @@
 import { ref, h, onMounted, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMessage, useDialog } from 'naive-ui'
-import axios from 'axios'
+import api from '@/utils/api'
 import {
   CubeOutline,
   MenuOutline,
@@ -295,7 +295,7 @@ const userOptions = [
 // 获取院系列表
 const fetchDeptList = async () => {
   try {
-    const response = await axios.get('http://localhost:8080/department')
+    const response = await api.get('http://localhost:8080/department')
     if (response.data && response.data.code === 200) {
       const deptData = response.data.data || []
       deptOptions.value = deptData.map(item => ({
@@ -409,7 +409,7 @@ const saveInfo = async () => {
       email: formData.email
     }
     
-    const response = await axios.post('http://localhost:8080/userUpdate', submitData)
+    const response = await api.post('http://localhost:8080/userUpdate', submitData)
     
     if (response.data && response.data.code === 200) {
       message.success('个人信息更新成功')

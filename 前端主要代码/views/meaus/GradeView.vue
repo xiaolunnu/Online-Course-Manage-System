@@ -130,7 +130,7 @@
 <script setup>
 import { ref, h ,onMounted} from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import api from '@/utils/api'
 
 import {
   CubeOutline,
@@ -205,7 +205,7 @@ const tableColumns = [
 const tableData = ref([])
 
 const fetchData=async ()=>{
-  const result= await axios.get("http://localhost:8080/grade")
+  const result= await api.get("http://localhost:8080/grade")
   tableData.value=result.data.data || result.data
 }
 
@@ -374,7 +374,7 @@ const selectedValue = ref('')
 const searchData=async ()=>{
   const content = inputContent.value?.trim()
   const value=selectedValue.value
-  const result= await axios.get("http://localhost:8080/searchGrade",{params:{dataContent:content ,style:value}})
+  const result= await api.get("http://localhost:8080/searchGrade",{params:{dataContent:content ,style:value}})
   tableData.value=result.data.data
 }
 

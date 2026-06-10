@@ -143,7 +143,7 @@
 <script setup>
 import { ref, h, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import api from '@/utils/api'
 import { useMessage } from 'naive-ui'
 import {
   CubeOutline,
@@ -240,7 +240,7 @@ const fetchStudentClasses = async () => {
   if (!userInfo.value) return
   
   try {
-    const result = await axios.get(`http://localhost:8080/studentClass`, {
+    const result = await api.get(`http://localhost:8080/studentClass`, {
       params: { userId: userInfo.value.userId }
     })
     const apiData = result.data.data || []
@@ -268,7 +268,7 @@ const fetchScores = async () => {
   
   loading.value = true
   try {
-    const result = await axios.get(`http://localhost:8080/searchGrade`, {
+    const result = await api.get(`http://localhost:8080/searchGrade`, {
       params: { dataContent: selectedClassId.value, style: "classId" }
     })
     

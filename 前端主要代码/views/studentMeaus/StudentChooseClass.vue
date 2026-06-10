@@ -147,7 +147,7 @@
 <script setup>
 import { ref, h, onMounted, computed, reactive } from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import api from '@/utils/api'
 import { useMessage } from 'naive-ui'
 import {
   CubeOutline,
@@ -221,7 +221,7 @@ const filteredStatsData = computed(() => {
 // 获取教学班数据
 const fetchData = async () => {
   try {
-    const result = await axios.get("http://localhost:8080/class")
+    const result = await api.get("http://localhost:8080/class")
     const apiData = result.data.data || result.data
     
     allStatsData.value = apiData.map(item => ({
@@ -249,7 +249,7 @@ const fetchUserSelectedClasses = async () => {
   if (!userInfo.value) return
   
   try {
-    const result = await axios.get("http://localhost:8080/studentClass", {
+    const result = await api.get("http://localhost:8080/studentClass", {
       params: { userId: userInfo.value.userId }
     })
     const selectedList = result.data.data || result.data || []
@@ -283,7 +283,7 @@ const handleSelectClass = async (classId) => {
   try {
     if (isSelected) {
       // 退课
-      await axios.get("http://localhost:8080/studentDropClass", {
+      await api.get("http://localhost:8080/studentDropClass", {
         params: {
           userId: userInfo.value.userId,
           classId: classId
@@ -300,7 +300,7 @@ const handleSelectClass = async (classId) => {
       }
     } else {
       // 选课
-      await axios.get("http://localhost:8080/studentSelectClass", {
+      await api.get("http://localhost:8080/studentSelectClass", {
         params: {
           userId: userInfo.value.userId,
           classId: classId
@@ -332,7 +332,7 @@ const searchData = async () => {
   }
   
   try {
-    const result = await axios.get("http://localhost:8080/searchClass", { params: { classId: content } })
+    const result = await api.get("http://localhost:8080/searchClass", { params: { classId: content } })
     const apiData = result.data.data || result.data
     
     allStatsData.value = apiData.map(item => ({

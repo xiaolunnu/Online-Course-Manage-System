@@ -190,7 +190,7 @@
 <script setup>
 import { ref, h, onMounted, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import api from '@/utils/api'
 import { useMessage,NButton } from 'naive-ui'
 import {
   CubeOutline,
@@ -433,7 +433,7 @@ const fetchStudentClasses = async () => {
   if (!userInfo.value) return
   
   try {
-    const result = await axios.get(`http://localhost:8080/studentClass`, {
+    const result = await api.get(`http://localhost:8080/studentClass`, {
       params: { userId: userInfo.value.userId }
     })
     const apiData = result.data.data || []
@@ -459,7 +459,7 @@ const fetchHomeworkList = async () => {
   
   loading.value = true
   try {
-    const result = await axios.get("http://localhost:8080/homeworkByClassId", {
+    const result = await api.get("http://localhost:8080/homeworkByClassId", {
       params: { classId: selectedClassId.value }
     })
     if (result.data && result.data.code === 200) {
@@ -522,7 +522,7 @@ const submitHomeworkAnswer = async () => {
       answerFile: submitFormData.resourceUrl
     }
     
-    const response = await axios.post('http://localhost:8080/homeworkSubmit', submitData)
+    const response = await api.post('http://localhost:8080/homeworkSubmit', submitData)
     
     if (response.data && response.data.code === 200) {
       message.success('作业提交成功')

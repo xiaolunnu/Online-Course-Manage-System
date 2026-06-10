@@ -171,7 +171,7 @@
 <script setup>
 import { ref, h, onMounted, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import api from '@/utils/api'
 import { useMessage,NButton } from 'naive-ui'
 import {
   CubeOutline,
@@ -365,7 +365,7 @@ const filterClassListByTeacher = () => {
 // 获取教学班
 const fetchClassData = async () => {
   try {
-    const result = await axios.get("http://localhost:8080/class")
+    const result = await api.get("http://localhost:8080/class")
     const apiData = result.data.data || []
     classList.value = apiData.map(item => ({
       classId: item.classId,
@@ -389,7 +389,7 @@ const fetchScoreList = async () => {
   
   loading.value = true
   try {
-    const result = await axios.get(`http://localhost:8080/searchGrade`,{params:{dataContent:selectedClassId.value,style:"classId"}})
+    const result = await api.get(`http://localhost:8080/searchGrade`,{params:{dataContent:selectedClassId.value,style:"classId"}})
     if (result.data && result.data.code === 200) {
       scoreList.value = result.data.data || []
     }
@@ -423,7 +423,7 @@ const openScoreModal = (student) => {
 const saveScore = async () => {
   submitting.value = true
   try {
-    const response = await axios.post('http://localhost:8080/scoreUpdate', {
+    const response = await api.post('http://localhost:8080/scoreUpdate', {
       scoreId: currentStudent.value.scoreId,
       classId: selectedClassId.value,
       studentId: currentStudent.value.studentId,
